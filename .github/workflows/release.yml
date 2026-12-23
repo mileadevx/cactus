@@ -20,7 +20,7 @@ jobs:
 
   homebrew:
     needs: pypi
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     env:
       PACKAGE: cactus-compute
