@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   gate:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     outputs:
       approved: ${{ steps.check.outputs.approved }}
@@ -33,7 +33,7 @@ jobs:
   runner-check:
     needs: gate
     if: needs.gate.outputs.approved == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     outputs:
       available: ${{ steps.check.outputs.available }}
